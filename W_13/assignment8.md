@@ -1,4 +1,4 @@
-# Assignment 8 – Hashing: Open Addressing
+# Assignment 8 – Hashing: Open Addressing (20 points)
 
 ## Specifications and Requirements
 
@@ -9,25 +9,25 @@
 - You may add helper methods to the provided `ProbingHashTable` class if needed.
 - Start from the provided `probing_hash_table.py`. Rename your completed file `assignment8.py`.
 
-## Part 1 – Implement Deletion Using Tombstones
+## Part 1 – Implement Deletion Using Tombstones (8 points)
 
 The provided `ProbingHashTable` class supports insertion using linear and quadratic probing. Your first task is to extend it to support deletion.
 
-1. Define a **tombstone marker** to distinguish deleted positions from positions that have never been occupied.
-2. Implement the following method:
+1. Define a **tombstone marker** to distinguish deleted positions from positions that have never been occupied. **(1 point)**
+2. Implement the following method: **(2 points)**
 
    ```python
    def remove(self, value: str) -> bool:
        """Remove value if found and return True; otherwise return False."""
    ```
 
-3. Update `insert()` so that deleted positions can be reused when inserting new values, without creating duplicate entries. The provided method returns `(inserted, probes)`, where `inserted` is `True` only when a new entry was added, and `probes` lists the indices checked.
-4. Update `contains()` so that searching continues past tombstones.
-5. Make sure `_size` and `load_factor()` count only active entries, not tombstones.
+3. Update `insert()` so that deleted positions can be reused when inserting new values, without creating duplicate entries. The provided method returns `(inserted, probes)`, where `inserted` is `True` only when a new entry was added, and `probes` lists the indices checked. **(2 points)**
+4. Update `contains()` so that searching continues past tombstones. **(1 point)**
+5. Make sure `_size` and `load_factor()` count only active entries, not tombstones. **(1 point)**
 
-Test your implementation with both linear and quadratic probing, including cases involving collisions, deletions, and subsequent insertions.
+Test your implementation with both linear and quadratic probing, including cases involving collisions, deletions, and subsequent insertions. **(1 point)**
 
-## Part 2 – Measuring Probing Performance
+## Part 2 – Measuring Probing Performance (8 points)
 
 You will now use the hash table to experimentally compare **linear probing** and **quadratic probing**.
 
@@ -35,18 +35,18 @@ Your goal is to measure how the average number of probes required for insertion 
 
 ### Instructions
 
-1. Choose a fixed prime number as the table capacity.
-2. Generate random strings and insert them into an initially empty hash table.
-3. After each successful insertion, record:
+1. Choose a fixed prime number as the table capacity. **(0.5 points)**
+2. Generate random strings and insert them into an initially empty hash table. **(0.5 points)**
+3. After each successful insertion, record: **(1 point)**
    - The load factor after insertion.
    - The number of probes performed, using the `probes` list returned by `insert()`.
-4. Repeat the experiment over multiple trials, using a fresh empty table each time.
-5. Calculate the average number of probes for each load factor.
-6. Perform the experiment separately for linear and quadratic probing.
+4. Repeat the experiment over multiple trials, using a fresh empty table each time. **(1 point)**
+5. Calculate the average number of probes for each load factor. **(1 point)**
+6. Perform the experiment separately for linear and quadratic probing. **(1 point)**
 
-**Important:** Quadratic probing may fail to insert a value even when empty positions remain. Record failed attempts separately. You may try another random string, but stop after a reasonable number of consecutive failures to avoid an infinite loop. Use the `inserted` Boolean returned by `insert()` to distinguish successful new insertions from failed attempts or duplicate values.
+**Important:** Quadratic probing may fail to insert a value even when empty positions remain. Record failed attempts separately. You may try another random string, but stop after a reasonable number of consecutive failures to avoid an infinite loop. Use the `inserted` Boolean returned by `insert()` to distinguish successful new insertions from failed attempts or duplicate values. **(1 point)**
 
-### Generate a graph
+### Generate a graph (2 points)
 
 Create one graph comparing both probing methods:
 
@@ -60,14 +60,14 @@ You may generate the graph using **Python with Matplotlib**, or export your resu
 
 If you choose Python, see **Appendix A** for installation instructions and a simple plotting example.
 
-## Part 3 – Analyze Your Results
+## Part 3 – Analyze Your Results (4 points)
 
 In a short discussion, answer the following questions:
 
-1. How does the average number of probes change as the load factor increases?
-2. How do linear and quadratic probing compare at low and high load factors?
-3. Does quadratic probing begin to fail before the table is full? What did you observe?
-4. Why are tombstones necessary for deletion in open addressing? How might accumulating tombstones affect performance?
+1. How does the average number of probes change as the load factor increases? **(1 point)**
+2. How do linear and quadratic probing compare at low and high load factors? **(1 point)**
+3. Does quadratic probing begin to fail before the table is full? What did you observe? **(1 point)**
+4. Why are tombstones necessary for deletion in open addressing? How might accumulating tombstones affect performance? **(1 point)**
 
 ## What to Submit
 
