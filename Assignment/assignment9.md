@@ -169,7 +169,7 @@ Submit both of the following completed files:
 
 | Component | Points |
 |---|---:|
-| `MinHeap` implementation | 5 |
-| `sort_heap` implementation | 3 |
+| `MinHeap` implementation | 4 |
+| `sort_heap` implementation | 4 |
 | Complexity analysis | 2 |
 | **Total** | **10** |
