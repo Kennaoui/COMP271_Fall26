@@ -32,21 +32,26 @@ Carefully read the max-heap code before beginning this assignment. Use it as a r
 
 ## Part 1 – Implement `MinHeap` (5 points)
 
-Complete the `MinHeap` class in `min_heap.py` using the starter code below.
+Create a file named `min_heap.py` containing your `MinHeap` class.
 
 Carefully study the max-heap implementation from the Week 15 GitHub code. The structure of a min-heap is very similar to that of a max-heap, but the comparisons must enforce the **min-heap property**: every parent must be less than or equal to its children.
 
-Complete the following methods:
+Use the class implementation seen in class as your starting point and adapt it to create a min-heap.
 
+Your `MinHeap` class must include the following methods:
+
+- `__init__`
+- `__len__`
+- `find`
 - `add`
 - `remove`
 - `restore`
 
-The `find` method and the `remove` method should return the minimum value in the heap. If the heap is empty, they should return `None`.
+The `find` and `remove` methods should return the minimum value in the heap. If the heap is empty, they should return `None`.
 
 ## Part 2 – Implement `sort_heap` (3 points)
 
-Complete `sort_heap` in `heap_sort.py`.
+Complete `sort_heap` in `heap_sort.py` using the starter code provided below.
 
 The function must:
 
@@ -95,71 +100,9 @@ Your analysis must address:
 
 Briefly explain each answer. Do not provide only the final Big-O expressions.
 
-## Starter Code
+## Starter Code for `heap_sort.py`
 
-Create the following two files and complete the indicated sections.
-
-### `min_heap.py`
-
-```python
-"""
-Assignment 9 – Sorting with a Min-Heap
-
-Complete the MinHeap implementation below.
-Do not use Python's heapq module.
-"""
-
-
-def parent(i: int) -> int:
-    """Return the index of the parent of the element at index i."""
-    return (i - 1) // 2
-
-
-def left_child(i: int) -> int:
-    """Return the index of the left child of the element at index i."""
-    return 2 * i + 1
-
-
-def right_child(i: int) -> int:
-    """Return the index of the right child of the element at index i."""
-    return 2 * i + 2
-
-
-class MinHeap:
-    """An array-based min-heap."""
-
-    def __init__(self):
-        """Create an empty min-heap."""
-        self.underlying = []
-
-    def __len__(self) -> int:
-        """Return the number of elements in the heap."""
-        return len(self.underlying)
-
-    def find(self):
-        """Return the minimum element, or None if the heap is empty."""
-        if not self.underlying:
-            return None
-
-        return self.underlying[0]
-
-    def add(self, value) -> None:
-        """Add value to the min-heap."""
-        # TODO: Implement this method.
-        pass
-
-    def remove(self):
-        """Remove and return the minimum, or None if the heap is empty."""
-        # TODO: Implement this method.
-        pass
-
-    def restore(self, parent_index: int) -> None:
-        """Restore the min-heap property beginning at parent_index."""
-        # TODO: Implement this method.
-        pass
-```
-
-### `heap_sort.py`
+Create `min_heap.py` yourself by adapting the max-heap implementation from the Week 15 code. Use the following starter code for `heap_sort.py`:
 
 ```python
 """
@@ -230,4 +173,3 @@ Submit both of the following completed files:
 | `sort_heap` implementation | 3 |
 | Complexity analysis | 2 |
 | **Total** | **10** |
-
